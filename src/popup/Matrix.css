@@ -1,0 +1,392 @@
+:root {
+  background: #000;
+  color: #39ff78;
+  color-scheme: dark;
+  font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+  --mx: #39ff78;
+  --dim: #79c991;
+  --line: #205e35;
+  --black: #000;
+}
+body {
+  width: 560px;
+  max-width: none;
+  background: #000;
+}
+.matrix-app {
+  padding: 14px;
+  color: var(--mx);
+  background: #000;
+}
+.matrix-app [hidden] {
+  display: none !important;
+}
+.matrix-app .app-header {
+  margin-bottom: 12px;
+}
+.matrix-app .brand-icon {
+  background: #000;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 14px #39ff7822;
+  border-radius: 5px;
+}
+.matrix-app .brand-icon img {
+  border-radius: 4px;
+  filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(4);
+}
+.matrix-app .brand h1,
+.matrix-app .brand h1 span {
+  color: var(--mx);
+  letter-spacing: -1px;
+  text-shadow: 0 0 12px #39ff7844;
+}
+.matrix-app .brand p,
+.matrix-app .version {
+  color: var(--dim);
+}
+.matrix-app .version {
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.matrix-app .hero-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--mx);
+  border-radius: 4px;
+  box-shadow: inset 0 0 24px #39ff780c;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.hero-card > :not(.matrix-rain) {
+  position: relative;
+  z-index: 1;
+}
+.matrix-app .hero-card p {
+  color: var(--dim);
+}
+.matrix-app .hero-card h2 {
+  font-size: 17px;
+  text-shadow: 0 0 8px #39ff7866;
+}
+.matrix-app .badge {
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.matrix-app .badge i {
+  background: var(--mx);
+  box-shadow: 0 0 8px var(--mx);
+}
+.matrix-app .badge.inactive i {
+  background: #568265;
+  box-shadow: none;
+}
+.matrix-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.22;
+  mask-image: linear-gradient(to right, transparent, #000 60%);
+}
+.matrix-rain span {
+  position: absolute;
+  top: 0;
+  width: 1em;
+  word-break: break-all;
+  line-height: 1.05;
+  font-size: 13px;
+  color: #28f567;
+  text-shadow: 0 0 6px #39ff78;
+  animation: matrix-fall 7s linear infinite;
+  transform: translateY(-110%);
+}
+@keyframes matrix-fall {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+.matrix-paused .matrix-rain {
+  display: none;
+}
+.matrix-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #000;
+  padding: 6px 0;
+}
+.matrix-nav button,
+.matrix-motion {
+  background: #000;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+  padding: 10px 2px;
+  cursor: pointer;
+}
+.matrix-nav button[aria-pressed='true'] {
+  color: var(--mx);
+  border-color: var(--mx);
+  box-shadow: inset 0 -2px var(--mx);
+}
+.matrix-motion {
+  display: block;
+  margin: 4px 0 12px auto;
+  padding: 6px 9px;
+}
+.matrix-app .card {
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 13px;
+}
+.matrix-app .section-title {
+  color: var(--mx);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+}
+.matrix-app .section-title::before {
+  content: '>';
+  color: var(--mx);
+}
+.matrix-app .toggle-row {
+  border-color: #163b25;
+}
+.matrix-app .toggle-copy small,
+.matrix-app .range-labels,
+.matrix-app .tools p,
+.matrix-app footer small,
+.matrix-app footer strong {
+  color: var(--dim);
+}
+.matrix-app .toggle-copy strong,
+.matrix-app .range-header strong,
+.matrix-app footer span {
+  color: var(--mx);
+}
+.matrix-app .slider {
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.matrix-app .slider::before {
+  background: #508963;
+  border-radius: 2px;
+  left: 2px;
+  top: 2px;
+}
+.matrix-app .switch input:checked + .slider {
+  background: #0b2b16;
+  border-color: var(--mx);
+}
+.matrix-app .switch input:checked + .slider::before {
+  background: var(--mx);
+  box-shadow: 0 0 8px #39ff7870;
+}
+.matrix-app .range,
+.matrix-app input {
+  accent-color: var(--mx);
+}
+.matrix-app .whatsapp-button,
+.matrix-app .reset-button,
+.matrix-app .tools button,
+.matrix-app .tools input:not([type='checkbox']),
+.matrix-app .tools textarea,
+.matrix-app .tools select {
+  background: #000;
+  color: var(--mx);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.matrix-app .whatsapp-button:hover,
+.matrix-app .reset-button:hover,
+.matrix-app .tools button:hover,
+.matrix-nav button:hover,
+.matrix-motion:hover {
+  background: #092312;
+  border-color: var(--mx);
+}
+.matrix-app .tools input::placeholder,
+.matrix-app .tools textarea::placeholder {
+  color: #79a987;
+}
+.matrix-app .tools .tool-item {
+  border-color: var(--line);
+}
+.matrix-app .notice {
+  background: #000;
+  border-color: var(--line);
+  color: var(--dim);
+}
+.matrix-app .save-status,
+.matrix-app .save-status.error {
+  color: var(--mx);
+}
+.matrix-app .save-status.error {
+  border-left: 2px solid var(--mx);
+}
+.matrix-app .tools fieldset > section {
+  display: none;
+}
+.matrix-app .tools[data-panel='lock'] fieldset > section:nth-of-type(1),
+.matrix-app .tools[data-panel='theme'] fieldset > section:nth-of-type(2),
+.matrix-app .tools[data-panel='tools'] fieldset > section:nth-of-type(3),
+.matrix-app .tools[data-panel='tools'] fieldset > section:nth-of-type(4),
+.matrix-app .tools[data-panel='tools'] fieldset > section:nth-of-type(5),
+.matrix-app .tools[data-panel='backup'] fieldset > section:nth-of-type(6) {
+  display: block;
+}
+::-webkit-scrollbar-thumb {
+  background: #245e36;
+  border-radius: 0;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--mx);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .matrix-rain {
+    display: none;
+  }
+  .matrix-app * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Explicit intrinsic width avoids Chrome popup shrink-to-fit feedback from 100vw. */
+html {
+  min-width: 0;
+}
+#root {
+  width: 100%;
+}
+.matrix-app {
+  width: 100%;
+  padding: 18px;
+}
+.matrix-app .brand {
+  flex: 1;
+  min-width: 0;
+}
+.matrix-app .brand h1 {
+  font-size: 25px;
+}
+.matrix-app .hero-card {
+  padding: 18px;
+}
+.matrix-app .hero-card h2 {
+  font-size: 22px;
+}
+.matrix-app .hero-card .whatsapp-button {
+  width: fit-content;
+  min-width: 190px;
+}
+.matrix-nav {
+  gap: 7px;
+}
+.matrix-nav button {
+  font-size: 13px;
+  min-height: 42px;
+}
+.matrix-app .toggle-copy strong {
+  font-size: 14px;
+}
+.matrix-app .toggle-copy small {
+  font-size: 12px;
+}
+.matrix-app .card {
+  padding: 16px;
+}
+.matrix-app .section-title {
+  font-size: 14px;
+}
+.matrix-app .switch {
+  width: 46px;
+  height: 24px;
+}
+.matrix-app .slider::before {
+  width: 18px;
+  height: 18px;
+}
+.matrix-app .switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+.matrix-app .tools input:not([type='checkbox']),
+.matrix-app .tools textarea,
+.matrix-app .tools select {
+  font-size: 14px;
+}
+.matrix-app .tools button {
+  font-size: 12px;
+  min-height: 36px;
+}
+.matrix-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  align-items: center;
+}
+.matrix-actions .matrix-motion {
+  margin: 0;
+  min-height: 34px;
+}
+.matrix-actions .matrix-motion:last-child {
+  margin-left: auto;
+}
+/* Responsive full-page mode without relying on popup viewport units. */
+html[data-bhive-fullpage] body {
+  width: 100%;
+  max-width: none;
+}
+html[data-bhive-fullpage] #root {
+  max-width: 1000px;
+  margin-inline: auto;
+}
+@media (min-width: 740px) {
+  html[data-bhive-fullpage] .privacy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  html[data-bhive-fullpage] .privacy-grid > .card:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+}
+html[data-bhive-fullpage] .matrix-nav {
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+}
+@media (max-width: 400px) {
+  html[data-bhive-fullpage] .matrix-app {
+    padding: 10px;
+  }
+  html[data-bhive-fullpage] .brand h1 {
+    font-size: 20px;
+  }
+  html[data-bhive-fullpage] .matrix-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

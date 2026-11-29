@@ -1,0 +1,47 @@
+/** bHiVE WhatsApp Guard — Centralized WhatsApp Web DOM selectors. */
+export const SELECTORS = {
+  chatList: '#pane-side',
+  conversationPanel: '#main',
+  contactNames: [
+    '#pane-side [role="row"] span[dir="auto"][title]',
+    '#pane-side [role="listitem"] span[dir="auto"][title]',
+    '#main header span[dir="auto"][title]',
+    '#main :is(.message-in,.message-out,[data-testid="msg-container"]) :is([data-testid="author"],[data-testid="message-author"],[data-testid="msg-author"],[data-testid="sender-name"])',
+    '#main :is(.message-in,.message-out) span[dir="auto"][title]:not(.selectable-text):not(.selectable-text *)',
+    '#main :is(.message-in,.message-out) span[role="button"][dir="auto"]:not(.selectable-text):not(.selectable-text *)',
+    '#main :is(.message-in,.message-out) [data-pre-plain-text] > div > span[dir="auto"]:not(.selectable-text):not(.selectable-text *)',
+  ],
+  contactPhotos: [
+    '#pane-side img',
+    '#main header img',
+    '#main :is([data-testid="group-participant-avatar"],[data-testid="message-avatar"],[data-testid="sender-avatar"],[data-testid="profile-picture"])',
+    '#main img[src*="pps.whatsapp.net"]:not([data-testid="msg-container"] *)',
+    '#main img[src*="profile"]:not([data-testid="msg-container"] *)',
+    '#pane-side [data-testid="default-user"]',
+    '#pane-side [data-icon="default-user"]',
+    '#pane-side [data-icon="default-group"]',
+    '#main :is([data-testid="avatar"],[data-testid="chat-avatar"],[data-testid="msg-avatar"],[data-testid="default-user"],[data-icon="default-user"],[data-icon="default-group"])',
+    '#main :is(.message-in,.message-out) img:is([alt*="profile" i],[alt*="avatar" i])',
+    '#main :is(.message-in,.message-out) img[draggable="false"][src*="pps.whatsapp.net"]',
+  ],
+  recentMessages: [
+    '#pane-side [role="row"] span[dir="ltr"]:not([title])',
+    '#pane-side [role="row"] span[dir="auto"]:not([title])',
+    '#pane-side [role="listitem"] span[dir="auto"]:not([title])',
+  ],
+  conversationMessages: [
+    '#main :is(.message-in,.message-out):not(:has([data-testid="msg-container"]))',
+    '#main [data-testid="msg-container"]',
+  ],
+  media: [
+    '#main .message-in img',
+    '#main .message-out img',
+    '#main .message-in video',
+    '#main .message-out video',
+    '#main [data-testid="msg-container"] img',
+    '#main [data-testid="msg-container"] video',
+    '#main :is(.message-in,.message-out) :is([data-testid="video-thumb"],[data-testid="image-thumb"],[data-testid="sticker"],[data-testid="media-canvas"],canvas)',
+  ],
+  typingArea: ['#main footer [contenteditable="true"]'],
+  chatHeader: ['#main header'],
+};

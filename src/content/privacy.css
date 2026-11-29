@@ -1,0 +1,144 @@
+/** bHiVE WhatsApp Guard — Privacy Protection Styles */
+.bhive-wag-blur {
+  filter: blur(var(--bhive-wag-blur-intensity, 7px)) !important;
+  transition: none !important;
+}
+.bhive-wag-reveal-on-hover .bhive-wag-blur:hover {
+  filter: none !important;
+  transition: filter 320ms cubic-bezier(0.2, 0.75, 0.25, 1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhive-wag-blur {
+    transition: none !important;
+  }
+}
+
+/* Optional appearance overrides, scoped to WhatsApp chat surfaces. */
+html[data-bhive-theme='dark'] #main,
+html[data-bhive-theme='dark'] #pane-side {
+  background-color: #17212b !important;
+  color: #f1f5f9 !important;
+  color-scheme: dark;
+}
+html[data-bhive-theme='amoled'] #main,
+html[data-bhive-theme='amoled'] #pane-side {
+  background-color: #000 !important;
+  color: #eee !important;
+  color-scheme: dark;
+}
+html[data-bhive-theme='light'] #main,
+html[data-bhive-theme='light'] #pane-side {
+  background-color: #f0f5f2 !important;
+  color: #17212b !important;
+  color-scheme: light;
+}
+html.bhive-wallpaper #main [data-testid='conversation-panel-body'] {
+  background-image: var(--bhive-wallpaper) !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+html[style*='--bhive-font'] #main .selectable-text {
+  font-size: var(--bhive-font) !important;
+}
+
+/* Optional Matrix chat theme. Scoped to the WhatsApp application, not other sites. */
+html[data-bhive-theme='matrix'] #app {
+  color-scheme: dark;
+  --app-background: #000;
+  --app-background-deeper: #000;
+  --background-default: #000;
+  --background-default-hover: #092312;
+  --panel-background: #000;
+  --panel-header-background: #000;
+  --conversation-panel-background: #000;
+  --drawer-background: #000;
+  --incoming-background: #000;
+  --outgoing-background: #000;
+  --primary: #39ff78;
+  --secondary: #79c991;
+  --icon: #39ff78;
+  --border-strong: #205e35;
+  --border-list: #205e35;
+  background: #000 !important;
+  color: #39ff78 !important;
+  font-family: Consolas, 'Courier New', monospace !important;
+}
+html[data-bhive-theme='matrix']
+  :is(
+    #pane-side,
+    #main,
+    #main header,
+    #main footer,
+    #side,
+    #app [role='dialog'],
+    #app [role='menu'],
+    #main [data-testid='conversation-panel-body']
+  ) {
+  background-color: #000 !important;
+  color: #39ff78 !important;
+}
+html[data-bhive-theme='matrix']
+  :is(#pane-side, #main)
+  :is(span, p, button, [contenteditable='true'], .selectable-text) {
+  color: #39ff78 !important;
+}
+html[data-bhive-theme='matrix']
+  :is(#main .message-in, #main .message-out)
+  :is(.copyable-text, [data-testid='msg-container']) {
+  background-color: #000 !important;
+  color: #39ff78 !important;
+}
+html[data-bhive-theme='matrix'] #main [data-testid='conversation-panel-body'] {
+  background-image: none !important;
+}
+html[data-bhive-theme='matrix'] #main [contenteditable='true'] {
+  caret-color: #39ff78 !important;
+}
+
+/* Only animate reveal; conceal immediately when the pointer leaves. */
+@media (prefers-reduced-motion: reduce) {
+  .bhive-wag-reveal-on-hover .bhive-wag-blur:hover {
+    transition: none !important;
+  }
+}
+html[data-bhive-theme='matrix'] #app {
+  --WDS-background-default: #000;
+  --WDS-background-elevated: #000;
+  --WDS-content-default: #39ff78;
+  --WDS-content-secondary: #79c991;
+  --WDS-border-default: #205e35;
+  --compose-input-background: #000;
+  --search-input-background: #000;
+  --panel-background-lighter: #000;
+}
+html[data-bhive-theme='matrix']
+  :is(
+    #pane-side [role='row'],
+    #pane-side [role='listitem'],
+    #main footer > div,
+    #side header,
+    #side [role='search']
+  ) {
+  background-color: #000 !important;
+}
+
+/* Matrix visual decoding: preserve actual WhatsApp text and layout. */
+.bhive-wag-matrix-host {
+  position: relative !important;
+}
+.bhive-wag-matrix-canvas {
+  position: absolute !important;
+  pointer-events: none !important;
+  z-index: 1;
+  max-width: none !important;
+  max-height: none !important;
+}
+.bhive-wag-matrix-canvas[hidden] {
+  display: none !important;
+}
+#main .bhive-wag-matrix-mask,
+#main .bhive-wag-matrix-mask *:not(.bhive-wag-matrix-canvas) {
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  text-decoration-color: transparent !important;
+}
