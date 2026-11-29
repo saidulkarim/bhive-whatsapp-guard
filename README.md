@@ -2,6 +2,12 @@
 
 **Your Privacy. Your Control.**
 
+[![Download Matrix Edition](https://img.shields.io/badge/DOWNLOAD-MATRIX_EDITION-00FF41?style=for-the-badge&logo=googlechrome&logoColor=00FF41&labelColor=000000)](../../releases/download/v0.0.1/bHiVE-WhatsApp-Guard-v0.0.1.zip)
+
+[View pre-release and release notes](../../releases/tag/v0.0.1) · **v0.0.1 — Pre-release**
+
+
+
 > A Matrix-inspired Chrome extension for WhatsApp Web — combining visual privacy, cinematic message decoding, digital rain, screen locking and everyday productivity tools.
 
 ![Version](https://img.shields.io/badge/version-0.0.1-00e676?style=flat-square)
@@ -82,7 +88,7 @@ The decoding effect uses a Canvas overlay rather than rewriting the original mes
 
 ### Install from a release ZIP
 
-1. Download the compiled `bHiVE-WhatsApp-Guard-v0.0.1.zip` from your trusted distributor or the repository's Releases section, if available.
+1. Download the compiled [bHiVE-WhatsApp-Guard-v0.0.1.zip](../../releases/download/v0.0.1/bHiVE-WhatsApp-Guard-v0.0.1.zip) using the Matrix Edition download button above. If the asset is not yet available, check the [Releases page](../../releases). Do not download the automatically generated Source code (zip) archive.
 2. Extract it to a permanent local folder. The folder you select must directly contain `manifest.json`.
 3. Open Chrome and navigate to `chrome://extensions/`.
 4. Enable **Developer mode**.
