@@ -56,15 +56,14 @@ function render() {
   form.autocomplete = 'off';
   const title = document.createElement('h2');
   title.textContent = 'bHiVE Guard';
-  const desc = document.createElement('p');
-  desc.textContent =
-    extras.language === 'bn' ? 'আনলক করতে পিন দিন' : 'Enter your PIN to reveal WhatsApp';
   const input = document.createElement('input');
-  input.type = 'password';
+  input.type = 'text';
   input.inputMode = 'numeric';
-  input.autocomplete = 'new-password';
-  input.setAttribute('autocorrect', 'off');
-  input.setAttribute('autocapitalize', 'off');
+  //input.autocomplete = 'new-password';
+  input.autocomplete = 'off';
+  //input.setAttribute('autocorrect', 'off');
+  //input.setAttribute('autocapitalize', 'off');
+  input.style.setProperty('-webkit-text-security', 'disc');
   input.spellcheck = false;
   input.maxLength = 4;
   input.minLength = 4;
@@ -78,7 +77,7 @@ function render() {
   button.textContent = extras.language === 'bn' ? 'আনলক' : 'Unlock';
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
-  form.append(title, desc, input, button, status);
+  form.append(title, input, button, status);
   shadow.append(style, form);
   document.documentElement.append(overlay);
   stopRain = mountLockRain(shadow, form);
